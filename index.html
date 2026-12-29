@@ -1,40 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Construct | Building contractor</title>
-<meta name="description" content="A building company page where a tower goes up beside the text, floor by floor, with a calculator for time and cost.">
-<link rel="icon" href="img/helmet.webp">
-<link rel="preload" href="fonts/head.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Construct | Built once, properly</title>
+<meta name="description" content="A building company page where a tower goes up as you scroll, with work to choose and a list to send.">
+<link rel="icon" href="img/gear.webp">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="scene" id="scene" aria-hidden="true">
-  <i class="sun"></i>
-  <div class="town"><i style="left:0%;width:9%;height:26%"></i><i style="left:8%;width:7%;height:38%"></i><i style="left:14%;width:10%;height:20%"></i><i style="left:55%;width:8%;height:30%"></i><i style="left:62%;width:11%;height:18%"></i><i style="left:72%;width:7%;height:42%"></i><i style="left:78%;width:10%;height:24%"></i><i style="left:87%;width:13%;height:34%"></i></div>
-  <div class="lot" id="lot">
-    <div class="crane"><i class="mast"></i><i class="jib"></i><i class="tail"></i><i class="cab"></i><div class="hook" id="hook"><i></i></div></div>
-    <div class="tower" id="tower"></div>
-    <i class="ground"></i>
-  </div>
-</div>
-<header><a class="brand" href="#top">Construct</a><p id="level" class="level">Ground level</p><a class="call" href="#quote">Rough price</a></header>
-<main id="top">
-  <section class="first"><h1>We build it one floor at a time</h1><p>Homes, extensions and small towers. Scroll, and watch one go up.</p></section>
-  <section><h2>First we dig</h2><p>Nobody takes photos of this part. It decides whether the rest stays straight.</p><img src="img/point.webp" alt="Two builders on site, one pointing at the plan" width="500" height="371" loading="lazy">
-    <ul><li>Soil test before the first spade</li><li>Drains and cables marked</li><li>Concrete left alone until it's hard</li></ul></section>
-  <section><h2>Then the bones</h2><p>Steel and concrete go up fastest. For a few weeks it looks finished from far away.</p><img src="img/site.webp" alt="A builder standing in front of a steel frame" width="700" height="519" loading="lazy">
-    <p>It isn't. Pipes, wires and stairs take longer than the frame.</p></section>
-  <section><h2>Then a face</h2><p>Three ways to dress the same box. Pick one and the tower wears it.</p>
-    <div class="skins" id="skins" role="group" aria-label="Outside wall"><button type="button" data-k="copper" aria-pressed="false"><img src="img/p1.webp" alt="" width="500" height="365" loading="lazy"><b>Folded copper</b><span>Changes colour with the hour</span></button><button type="button" data-k="wood" aria-pressed="false"><img src="img/p2.webp" alt="" width="500" height="365" loading="lazy"><b>Wood and steel</b><span>Warm close up, sharp from far</span></button><button type="button" data-k="net" aria-pressed="false"><img src="img/p3.webp" alt="" width="500" height="365" loading="lazy"><b>Metal net</b><span>Lets air through, keeps sun out</span></button></div></section>
-  <section><h2>Everyone goes home</h2><p>No helmet, no entry. That includes the client, the architect and whoever brings lunch.</p><img src="img/helmet.webp" alt="Orange helmet, ear protectors and glasses" width="700" height="620" loading="lazy"></section>
-  <section id="quote"><h2>How high is yours?</h2><p>A rough idea before you call anyone.</p>
-    <form id="qf"><label for="fl">Floors <output id="fo"></output></label><input type="range" id="fl" min="1" max="8" value="4"><label for="sz">Size of one floor <output id="so"></output></label><input type="range" id="sz" min="60" max="400" step="20" value="120">
-    <p class="ans" aria-live="polite"><b id="cost"></b><span id="time"></span></p></form>
-    <p class="fine">Example rates: $1,400 a square metre, plus 4% for each floor above the second. Real prices depend on the place and the soil.</p>
-    <p class="by"><a href="https://github.com/Anjon771">Redesigned by Anjon</a></p></section>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#main">Construct</a>
+  <nav aria-label="Main"><a href="#make">How it goes up</a><a href="#menu">Work</a><a href="#about">The crew</a><a href="#find">Visit</a></nav>
+  <button id="open" type="button"></button>
+</div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="stage">
+<div class="beam" aria-hidden="true"></div>
+  <h1><span><i>Built once,</i></span> <span><i>properly</i></span></h1>
+  <div class="prod"><img src="img/boss.webp" alt="An engineer in an orange vest and helmet on a building site" width="700" height="519"></div>
+  <div class="say"><p>Houses, offices, and the odd very large staircase.</p><a class="btn" href="#menu">See what we do</a></div>
+</div></section>
+
+<section class="make" id="make"><div class="pin"><div class="wrap two">
+  <div class="show" aria-hidden="true"><svg viewBox="0 0 600 600"><rect y="518" width="600" height="82" fill="#1d1d1b"/><rect id="base" x="140" y="518" width="320" height="34" fill="#9b9b95"/>
+<g id="frame" fill="none" stroke="#1d1d1b" stroke-width="9"><path d="M174 518V128"/><path d="M300 518V128"/><path d="M426 518V128"/><path d="M170 518H430"/><path d="M170 440H430"/><path d="M170 362H430"/><path d="M170 284H430"/><path d="M170 206H430"/><path d="M170 128H430"/></g><g id="fl0"><rect x="170" y="440" width="260" height="78" fill="#fff"/><rect x="170" y="440" width="260" height="10" fill="#1d1d1b"/><rect class="gl" x="186" y="460" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="246" y="460" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="306" y="460" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="366" y="460" width="48" height="46" fill="#7cc7ee"/></g><g id="fl1"><rect x="170" y="362" width="260" height="78" fill="#fff"/><rect x="170" y="362" width="260" height="10" fill="#1d1d1b"/><rect class="gl" x="186" y="382" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="246" y="382" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="306" y="382" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="366" y="382" width="48" height="46" fill="#7cc7ee"/></g><g id="fl2"><rect x="170" y="284" width="260" height="78" fill="#fff"/><rect x="170" y="284" width="260" height="10" fill="#1d1d1b"/><rect class="gl" x="186" y="304" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="246" y="304" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="306" y="304" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="366" y="304" width="48" height="46" fill="#7cc7ee"/></g><g id="fl3"><rect x="170" y="206" width="260" height="78" fill="#fff"/><rect x="170" y="206" width="260" height="10" fill="#1d1d1b"/><rect class="gl" x="186" y="226" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="246" y="226" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="306" y="226" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="366" y="226" width="48" height="46" fill="#7cc7ee"/></g><g id="fl4"><rect x="170" y="128" width="260" height="78" fill="#fff"/><rect x="170" y="128" width="260" height="10" fill="#1d1d1b"/><rect class="gl" x="186" y="148" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="246" y="148" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="306" y="148" width="48" height="46" fill="#7cc7ee"/><rect class="gl" x="366" y="148" width="48" height="46" fill="#7cc7ee"/></g>
+<g id="crane"><path d="M520 518V60M500 518V60M500 100l20-30M500 150l20-30M500 200l20-30M500 250l20-30M500 300l20-30M500 350l20-30M500 400l20-30M500 450l20-30M500 500l20-30" stroke="#ff8412" stroke-width="7" fill="none"/><path d="M590 60H210M510 20 260 60M510 20l70 40M510 20v40" stroke="#ff8412" stroke-width="8" fill="none"/><rect x="556" y="60" width="34" height="40" fill="#1d1d1b"/><path id="rope" d="M300 60V160" stroke="#1d1d1b" stroke-width="4"/><rect id="load" x="262" y="160" width="76" height="22" fill="#1d1d1b"/></g>
+<g id="flag"><path d="M300 128V66" stroke="#1d1d1b" stroke-width="7"/><path d="M300 66l70 20-70 22Z" fill="#ff8412"/></g></svg></div>
+  <div><h2>How it goes up</h2><ol id="steps">
+    <li><h3>First we dig</h3><p>The part nobody photographs. It holds up everything else.</p></li>
+    <li><h3>Then the frame</h3><p>Steel, bolts, and a crane that starts at seven.</p></li>
+    <li><h3>Floors and windows</h3><p>One floor a week, if the wind behaves.</p></li>
+    <li><h3>Then you get the keys</h3><p>We come back after a year and fix what creaks.</p></li>
+  </ol></div>
+</div></div></section>
+
+<section class="menu" id="menu"><div class="wrap"><h2 class="rise">Work</h2><div id="filter" role="group" aria-label="Filter"></div><ul id="list"></ul></div></section>
+
+<section class="about" id="about"><div class="wrap two">
+  <div><h2 class="rise">Orange, so you can find us</h2><p class="rise">Forty people, three cranes and one very strict foreman. Everyone goes home with ten fingers.</p><p class="rise">You get one phone number, and a person answers it.</p></div>
+  <div class="pic2 rise"><img src="img/man.webp" alt="A builder closing the strap of an orange helmet" width="600" height="762" loading="lazy"></div>
+</div></section>
+<section class="info" id="find"><div class="wrap two">
+  <div class="pic2 rise"><img src="img/gear.webp" alt="An orange helmet, ear protection and yellow glasses" width="700" height="620" loading="lazy"></div>
+  <div><h2 class="rise">Come and stand on it</h2><p class="rise">We open a site every first Saturday. Helmets are here, sensible shoes are yours.</p><p class="rise"><a class="btn" href="#menu">Choose the work</a></p></div>
+</div></section>
 </main>
-<script src="script.js"></script>
+<footer>
+<p class="word" aria-hidden="true" style="font-size:min(16.6vw,270px)"><span style="--i:0">C</span><span style="--i:1">o</span><span style="--i:2">n</span><span style="--i:3">s</span><span style="--i:4">t</span><span style="--i:5">r</span><span style="--i:6">u</span><span style="--i:7">c</span><span style="--i:8">t</span></p><div class="wrap foot"><p>Mind the step.</p>
+  <p>This is a demo website. Prices and orders are examples.<br>Redesigned by <a href="https://github.com/Anjon771">Anjon</a></p>
+</div></footer>
+<dialog id="cart" aria-labelledby="ct"><h2 id="ct">Your list</h2><ul id="rows"></ul>
+  <p class="total"><span>Total</span><span id="sum"></span></p>
+  <div class="acts"><button class="btn" id="pay" type="button">Ask for a price</button><button id="shut" type="button">Close</button></div>
+  <p id="done" role="status"></p></dialog>
+<script src="data.js"></script>
+<script src="shop.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
